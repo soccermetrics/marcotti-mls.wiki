@@ -1,0 +1,1 @@
+(c) 2015-2016 [Soccermetrics Research, LLC](http://www.soccermetrics.net). Distributed under the MIT license.
