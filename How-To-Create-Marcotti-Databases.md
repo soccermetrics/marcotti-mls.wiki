@@ -68,8 +68,8 @@ selection in the file browser of your choice.
 
 ## Create Database Tables
 
-The Marcotti package comes with an `interface` module that makes a connection to the database, creates tables in the 
-database, and creates sessions that allows you to make insertions, queries, and other changes.
+The Marcotti-MLS package comes with an `interface` module that makes a connection to the database, creates tables in 
+the database, and creates sessions that allows you to make insertions, queries, and other changes.
 
 To create tables in the database, import the database configuration, the `BaseSchema` object from 
 the `models` module, and the `Marcotti` class from the `interface` module to create tables with the schema:
@@ -112,19 +112,22 @@ class LocalConfig(Config):
     # Define CSV data files
     CSV_DATA_DIR = '/path/to/data'
     CSV_DATA = {
-        'competitions': 'Competitions.csv',
-        'comp_seasons': 'Competition_Seasons.csv',
-        'clubs': 'Clubs.csv',
-        'players': 'Players.csv',
-        'salaries': 'Salaries.csv',
-        'partials': 'Partials.csv',
-        'player_stats': 'PlayerStats.csv',
-        'team_points': 'TeamPoints.csv'
+        'Clubs': None,
+        'Competitions': 'Competitions.csv',
+        'CompetitionSeasons': 'CompetitionSeasons.csv',
+        'Players': ['players', 'Player_Master.csv'],
+        'Acquisitions': ['players', 'Player_Master.csv'],
+        'Salaries': ['salaries', 'Salaries.csv'],
+        'Partials': None,
+        'Minutes': None,
+        'FieldStats': None,
+        'GkStats': None,
+        'LeaguePoints': None
     }
 ```
 
-Data must be loaded into the table in order: first `Competitions`, then `Clubs`, `CompetitionSeasons`, and `Players`,
-and finally the financial and player/team performance tables.  
+Data must be loaded into the table in order: first `Competitions` and `Clubs`, then `CompetitionSeasons`, followed by  
+`Players`, and finally the financial and player/team performance tables.  
 
 To run the loader, execute the following command line:
 
