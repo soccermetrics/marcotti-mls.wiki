@@ -2,13 +2,13 @@
 
 Contents:
 
-* [AcquisitionPaths](#acqpath)
-* [PartialTenures](#partials)
-* [PlayerDrafts](#drafts)
-* [PlayerSalaries](#salaries)
+* [Acquisition Paths](#acqpath)
+* [Partial Tenures](#partials)
+* [Player Drafts](#drafts)
+* [Player Salaries](#salaries)
 
 
-* [AcquisitionPaths](#acqpath)
+## [Acquisition Paths](#acqpath)
 
 The **AcquisitionPaths** data model tracks common data related to the _initial_ entry path of a player into MLS.
 
@@ -21,7 +21,7 @@ player | Players | Reference to Players object
 year | Years | Reference to Years object
 
 
-* [PartialTenures](#partials)
+## [Partial Tenures](#partials)
 
 The **PartialTenures** data model tracks data that describes a player's partial-season tenure with a club.
 
@@ -38,7 +38,7 @@ club | Players | | Reference to Clubs object
 season | Seasons | | Reference to Season object
 
 
-* [PlayerDrafts](#drafts)
+## [Player Drafts](#drafts)
 
 The **PlayerDrafts** data model is inherited from the **AcquisitionPaths** model and contains attributes specific to 
 player draft selections.
@@ -49,7 +49,7 @@ round | Integer | round > 0 | Round number of draft selection
 selection | Integer | selection > 0 | Absolute selection number of drafted player
 
 
-* [PlayerSalaries](#salaries)
+## [Player Salaries](#salaries)
 
 The **PlayerSalaries** data model contains salary data for each MLS player given a contract.
 
@@ -59,8 +59,8 @@ id | Integer | | Unique ID of player salary record
 player_id | Integer | | _Foreign Key (Players)_: Player with MLS contract
 club_id | Integer | | _Foreign Key (Clubs)_: Club in which player had contract
 season_id | Integer | | _Foreign Key (Seasons)_: Season in which player participated
-base_salary | Integer | base_salary > 0 | Base salary of player, in cents
-avg_guaranteed | Integer | avg_guaranteed > 0 | Average annualized guaranteed salary of player, in cents
+base_salary | Integer | base_salary >= 0 | Base salary of player, in cents
+avg_guaranteed | Integer | avg_guaranteed >= 0 | Average annualized guaranteed salary of player, in cents
 player | Players | | Reference to Players object
-club | Players | | Reference to Clubs object
+club | Clubs | | Reference to Clubs object
 season | Seasons | | Reference to Season object

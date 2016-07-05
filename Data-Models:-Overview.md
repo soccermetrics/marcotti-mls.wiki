@@ -4,7 +4,7 @@ Contents:
 
 * [Clubs](#clubs)
 * [Competitions](#competitions)
-* [CompetitionSeasons](#compseasons)
+* [Competition Seasons](#compseasons)
 * [Countries](#countries)
 * [Domestic Competitions](#domestic-comp)
 * [International Competitions](#international-comp)
