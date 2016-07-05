@@ -2,6 +2,9 @@
 * [Installation][install]
 * [Testing][test]
 * [Creating Databases][databases]
+* Access Tools
+    * [Settings][settings]
+    * [Database Interface][interface]
 * [Marcotti ETL Tool][etl]
 * [Contribute][contribute]
 * [Best Practices][cookbook]
@@ -16,6 +19,8 @@
 [install]: https://github.com/soccermetrics/marcotti-mls/wiki/Installation
 [test]: https://github.com/soccermetrics/marcotti-mls/wiki/Testing
 [databases]: https://github.com/soccermetrics/marcotti-mls/wiki/How-To-Create-Marcotti-Databases
+[settings]: https://github.com/soccermetrics/marcotti-mls/wiki/Marcotti-Configuration-Settings
+[interface]: https://github.com/soccermetrics/marcotti-mls/wiki/Marcotti-Database-Interface
 [etl]: https://github.com/soccermetrics/marcotti-mls/wiki/Marcotti-Data-ETL-Tool
 [contribute]: https://github.com/soccermetrics/marcotti-mls/wiki/How-To-Contribute
 [cookbook]: https://github.com/soccermetrics/marcotti-mls/wiki/Marcotti-Best-Practices-and-Cookbook
