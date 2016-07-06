@@ -12,7 +12,7 @@ The `__init__` method takes the configuration class and establishes a connection
 
 _Parameters_:
 
-* None
+* _config_ : [LocalConfig][config]
 
 _Returns_: None
 
@@ -62,3 +62,5 @@ _Parameters_:
 * None
 
 _Returns_: None
+
+[config]: https://github.com/soccermetrics/marcotti-mls/wiki/Marcotti-Configuration-Settings#localconfig
