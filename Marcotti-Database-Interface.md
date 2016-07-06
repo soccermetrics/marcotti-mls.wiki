@@ -10,6 +10,12 @@ The **Marcotti** class handles connections and sessions with the Marcotti-MLS da
 
 The `__init__` method takes the configuration class and establishes a connection with the database.
 
+_Parameters_:
+
+* None
+
+_Returns_: None
+
 ### `_public_db_uri(uri)` method
 
 The `_public_db_uri` method strips out database username/password from the database URI.  This method is most useful 

@@ -1,7 +1,12 @@
-The Marcotti-MLS configuration settings are defined in the `local.py` file.  You can create multiple configurations 
-by subclassing the `LocalConfig` class and overwriting specific class variables.  All of the class variables are used
- within the code, so it is best not to change them.
+The Marcotti-MLS configuration settings are defined in the `local.py` file.  
  
+## LocalConfig class
+ 
+The `LocalConfig` class contains the configuration settings that define the database connection, the log file 
+directory, and the location of CSV data to be ingested into the database.
+ 
+You can create multiple configurations by subclassing the `LocalConfig` class and overwriting specific class 
+variables.  All of the class variables are used within the code, so it is best not to change them.
 
 Configuration Variable | Description
 -----------------------|--------------

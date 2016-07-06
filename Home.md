@@ -14,10 +14,10 @@ do with him, but [he did appreciate the gesture.](http://www.soccermetrics.net/v
 
 ## Why Marcotti-MLS?
 
-On the field of play, Major League Soccer is similar to other soccer leagues around the world, but it is unique in 
-its organization and operations.  There is a wide and complex collection of rules and procedures that govern the 
-acquisition of talent into the member teams.  At the same time, there is much greater transparency in the 
-compensation of the players than overseas leagues, which is in line with other North American sports leagues. 
+On the field of play, Major League Soccer is similar to other soccer leagues around the world, but off the field it is 
+unique in its organization and operations.  There is a wide and complex collection of rules and procedures that 
+govern the acquisition of talent into the member teams.  At the same time, there is much greater transparency in the 
+compensation of the players than overseas leagues, which is in line with other North American sports leagues.  
 
 Because of these practices, it is possible to perform the kind of research on talent acquisition and finance in 
 football that is more difficult or impossible otherwise.  As always, collecting and organizing the data are critical 
