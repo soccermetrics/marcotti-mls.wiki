@@ -8,11 +8,11 @@ The **Marcotti** class handles connections and sessions with the Marcotti-MLS da
 
 ### `__init__(config)` method
 
-The `__init__` method takes the configuration class and establishes a connection with the database.
+The `__init__` method takes the configuration object and establishes a connection with the database.
 
 _Parameters_:
 
-* _config_ : [LocalConfig][config]
+* _config_ : Configuration object derived from [LocalConfig][config] class
 
 _Returns_: None
 
