@@ -1,24 +1,17 @@
-This section will describe the Extraction, Transformation, and Load (ETL) tools that read match data into the 
-Marcotti databases. Just an outline of what will be fleshed out later.
+Marcotti-MLS ships with an Extraction, Transformation, and Load (ETL) library that ingests CSV data into 
+Marcotti-MLS databases. The point of access is a script called `loader.py` that carries out the ETL process on the 
+data files.
 
 ## ETL Process
 
-* CSV/JSON data
-* Expected fields
-* Preprocessing
-* Ingestion
-* Reporting -- use logfiles
+* **Extract**: Extract columns from CSV file, and express values as Unicode, strings, integers, or floats.
+* **Transform**: Convert values to unique IDs, and date strings to date objects in Python.
+* **Load**: If no existing records in database, insert database record into staging area and load into database.
 
 ## Preparing Data for ETL
 
 Items about preparing data for ETL.  Things to watch out for.
 
-* Required loading order
-    1. Competitions and CompetitionSeasons
-    1. Clubs
-    1. Players
-    1. Financial Records
-    1. Team/Player Statistics
 * Use Enumerated Type names in text files
 * First/Known First/Middle/Last/Second Last Names reduce collisions - use them!
 * **First** name is for official (or formal) first name
@@ -29,7 +22,23 @@ Items about preparing data for ETL.  Things to watch out for.
     
 ## Loading Data
 
-Describe data loading process.  Likely setup of filenames, paths, mapping fields.
+The ETL tools contain two variables -- `CSV_DATA` and `CSV_ETL_CLASSES` -- that map data files to ETL classes for 
+specific entities of the database.  These tables build on each other and some data is required to be present before 
+data in other tables can be loaded.  A table is presented below.
+
+Entity | Data Model |  Dependencies
+-------|-----------|---------------
+Competitions | DomesticCompetitions | Countries
+Competitions | InternationalCompetitions | Confederations
+CompetitionSeasons | CompetitionSeasons | Competitions, Seasons
+Clubs | Clubs | Countries
+Players | Players | Countries
+Acquisitions | AcquisitionPaths | Players, Years
+Salaries | PlayerSalaries | Clubs, Competitions, Seasons
+Partials | PartialTenures | Players, Clubs, Competitions, Seasons
+FieldStats | FieldPlayerStats | Players, Clubs, Competitions, Seasons
+GkStats | GoalkeeperStats | Players, Clubs, Competitions, Seasons
+LeaguePoints | LeaguePoints | Clubs, Competitions, Seasons
 
 ## Loading Tutorial
 
@@ -37,14 +46,44 @@ An example to illustrate ETL process.
 
 ## ETL Documentation
 
-More specific documentation here.
+More specific documentation on the following:
+
+* Loader
+* ETL Class
+    * Base
+        * BaseIngest
+        * BaseCSV
+        * SeasonalDataIngest
+        * get_local_handles()
+        * ingest_feeds()
+        * create_seasons()
+    * Overview
+        * ClubIngest
+        * CompetitionIngest
+        * CompetitionSeasonIngest
+        * CountryIngest
+        * PersonIngest
+        * PlayerIngest
+    * Financial
+        * AcquisitionIngest
+        * PartialTenureIngest
+        * PlayerSalaryIngest
+    * Statistics
+        * PlayerMinuteIngest
+        * MatchStatIngest
+        * FieldStatIngest
+        * GoalkeeperStatIngest
+        * LeaguePointIngest
 
 ## ETL Roadmap
 
-Development roadmap for ETL tools
+Development roadmap for ETL tools:
 
-* Separate extraction, transformation, loading steps in own methods
+* Clean workflow by separating extraction, transformation, loading steps
+    * Focus on separating extraction from other steps
+    * Would allow for use of custom extractors
 * Field mapping settings
-* Better workflow
+    * Allow for more flexible definitions of fields in data files
+    * This might require moving configuration settings to JSON
 * Consider third-party ETL libraries (petl or mETL)
 
