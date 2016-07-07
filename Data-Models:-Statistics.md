@@ -63,6 +63,7 @@ wins | Integer | Total number of match appearances that ended in a win
 draws | Integer | Total number of match appearances that ended in a draw
 losses | Integer | Total number of match appearances that ended in a loss
 goals_allowed | Integer | Total number of goals allowed
+shots_allowed | Integer | Total number of shots allowed
 clean_sheets | Integer | Total number of clean sheets / shutouts
 
 

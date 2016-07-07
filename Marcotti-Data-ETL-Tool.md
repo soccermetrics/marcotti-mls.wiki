@@ -1,79 +1,17 @@
 Marcotti-MLS ships with an Extraction, Transformation, and Load (ETL) library that ingests CSV data into 
 Marcotti-MLS databases. The point of access is a script called `loader.py` that carries out the ETL process on the 
-data files.
-
-## ETL Process
+data files:
 
 * **Extract**: Extract columns from CSV file, and express values as Unicode, strings, integers, or floats.
-* **Transform**: Convert values to unique IDs, and date strings to date objects in Python.
-* **Load**: If no existing records in database, insert database record into staging area and load into database.
+* **Transform**: Map values to unique IDs, and date strings to date objects in Python.
+* **Load**: If no duplicate records in database, insert database record into staging area and load into database.
 
-## Preparing Data for ETL
+## More Information
 
-Items about preparing data for ETL.  Things to watch out for.
-
-* Use Enumerated Type names in text files
-* First/Known First/Middle/Last/Second Last Names reduce collisions - use them!
-* **First** name is for official (or formal) first name
-* **Known First** name is for commonly known first name of person (e.g. Bobby for Robert, Ted for Theodore)
-    * Leslie Mark Hughes -> Mark Hughes
-* **Nickname** is a person's commonly known name that is a substitute for his full name.
-    * Edson Arantes do Nascimiento -> Pelé
-    
-## Loading Data
-
-The ETL tools contain two variables -- `CSV_DATA` and `CSV_ETL_CLASSES` -- that map data files to ETL classes for 
-specific entities of the database.  These tables build on each other and some data is required to be present before 
-data in other tables can be loaded.  A table is presented below.
-
-Entity | Data Model |  Dependencies
--------|-----------|---------------
-Competitions | DomesticCompetitions | Countries
-Competitions | InternationalCompetitions | Confederations
-CompetitionSeasons | CompetitionSeasons | Competitions, Seasons
-Clubs | Clubs | Countries
-Players | Players | Countries
-Acquisitions | AcquisitionPaths | Players, Years
-Salaries | PlayerSalaries | Clubs, Competitions, Seasons
-Partials | PartialTenures | Players, Clubs, Competitions, Seasons
-FieldStats | FieldPlayerStats | Players, Clubs, Competitions, Seasons
-GkStats | GoalkeeperStats | Players, Clubs, Competitions, Seasons
-LeaguePoints | LeaguePoints | Clubs, Competitions, Seasons
-
-## Loading Tutorial
-
-An example to illustrate ETL process.
-
-## ETL Documentation
-
-More specific documentation on the following:
-
-* Loader
-* ETL Class
-    * Base
-        * BaseIngest
-        * BaseCSV
-        * SeasonalDataIngest
-        * get_local_handles()
-        * ingest_feeds()
-        * create_seasons()
-    * Overview
-        * ClubIngest
-        * CompetitionIngest
-        * CompetitionSeasonIngest
-        * CountryIngest
-        * PersonIngest
-        * PlayerIngest
-    * Financial
-        * AcquisitionIngest
-        * PartialTenureIngest
-        * PlayerSalaryIngest
-    * Statistics
-        * PlayerMinuteIngest
-        * MatchStatIngest
-        * FieldStatIngest
-        * GoalkeeperStatIngest
-        * LeaguePointIngest
+* [CSV File Format for ETL](https://github.com/soccermetrics/marcotti-mls/wiki/Preparing-Data-for-ETL)
+* [ETL to Model Map](https://github.com/soccermetrics/marcotti-mls/wiki/ETL-to-Database-Model-Map)
+* [ETL Tutorial](https://github.com/soccermetrics/marcotti-mls/wiki/ETL-Tutorial)
+* [ETL Documentation](https://github.com/soccermetrics/marcotti-mls/wiki/ETL-Documentation)
 
 ## ETL Roadmap
 
@@ -85,5 +23,8 @@ Development roadmap for ETL tools:
 * Field mapping settings
     * Allow for more flexible definitions of fields in data files
     * This might require moving configuration settings to JSON
-* Consider third-party ETL libraries (petl or mETL)
+* Consider third-party ETL libraries such as [petl][petl] or [mETL][metl]
 
+
+[petl]: https://github.com/alimanfoo/petl
+[metl]: https://github.com/ceumicrodata/mETL
