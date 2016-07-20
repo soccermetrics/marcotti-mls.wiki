@@ -26,6 +26,13 @@ Instructions:
         DBPASSWD = '' # database user password
         HOSTNAME = '' # database hostname
         PORT = 5432   # database port (default for PostgreSQL, check your specific backend)
+        
+        # Define initial start and end years in database.
+        START_YEAR = 1994
+        END_YEAR = 2020
+        
+        # Logging configuration variables
+        LOG_DIR = r'/path/to/log/files'
    ```
 
 3. The database `DBNAME` must exist first.  To do so, create a blank database file in SQLite or follow the 

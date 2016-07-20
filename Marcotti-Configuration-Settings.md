@@ -18,8 +18,6 @@ PORT | Port number of database server
 START_YEAR | Start year of season range in database
 END_YEAR | End year of season range in database
 LOG_DIR | Directory that contains Marcotti-MLS logfile
-COMPETITION_NAME | Competition to which financial/performance data refers
-SEASON_NAME | Season to which financial/performance data refers
 CSV_DATA_DIR | Directory that contains CSV files to be ingested into database
 CSV_DATA | Dictionary of database entities and locations of data files
 
