@@ -5,35 +5,41 @@ While not required, [virtualenv](https://pypi.python.org/pypi/virtualenv) is str
 
 Instructions:
 
-1. Grab latest repo or previous release, setup the virtual environment, and install the dependent packages into it:
-
-        $ git clone git://github.com/soccermetrics/marcotti-mls.git
-        $ cd marcotti-mls
-        $ mkvirtualenv marcotti
-        (marcotti) $ pip install -r requirements.txt
+1. Setup the virtual environment and use `pip` to install Marcotti-MLS:
     
-2. Copy `local.skel` to `local.py` and populate it.  Alternative configuration
-   settings can be created by subclassing `LocalConfig` and overwriting the attributes.
+    ```shell
+    $ mkvirtualenv marcotti
+    (marcotti) $ pip install git+https://github.com/soccermetrics/marcotti-mls.git[@{release tag}]
+    ```
     
-   ```python
-   class LocalConfig(Config):
-        # At a minimum, these variables must be defined.
-        DIALECT = ''  # postgresql, mysql, sqlite, oracle, etc. 
-        DBNAME = ''   # name of database (file if sqlite)
-        
-        # For all other non-SQLite databases, these variables must be set.
-        DBUSER = ''   # database user login
-        DBPASSWD = '' # database user password
-        HOSTNAME = '' # database hostname
-        PORT = 5432   # database port (default for PostgreSQL, check your specific backend)
-        
-        # Define initial start and end years in database.
-        START_YEAR = 1994
-        END_YEAR = 2020
-        
-        # Logging configuration variables
-        LOG_DIR = r'/path/to/log/files'
-   ```
+2. Make sure that the database already exists.  Either create a blank database file in SQLite or follow the instructions of the database backend to create an empty database.
+    
+3. Run the `dbsetup` tool and answer the setup questions to create configuration and data loading scripts.
 
-3. The database `DBNAME` must exist first.  To do so, create a blank database file in SQLite or follow the 
-   instructions of the database backend in order to create an empty database. 
+    ```shell
+    (marcotti) $ dbsetup
+    #### Please answer the following questions to setup the folder ####
+    Work folder (must exist): [.] /path/to/files
+    Logging folder (must exist): [.] /path/to/logs
+    Config file name: [local] foo
+    Config class name: [LocalConfig] FooConfig
+    Marcotti-MLS Database backend:
+    [1] PostgreSQL
+    [2] MySQL
+    [3] SQL Server
+    [4] Oracle
+    [5] Firebird
+    [6] SQLite
+    1
+    Database filename: marcotti-db
+    [...]
+    ```
+    
+After you've completed the questions, the tool will create the following scripts in the working folder:
+
+* `local.py`: A user-defined database configuration file
+* `logging.json`: Default logging configuration file
+* `loader.py`: Data loading module
+    
+All of the setup questions are described in greater detail in the 
+[Creating Databases](https://github.com/soccermetrics/marcotti-mls/wiki/How-To-Create-Marcotti-Databases) section.

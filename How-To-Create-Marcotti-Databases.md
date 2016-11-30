@@ -1,137 +1,86 @@
 In order to create a Marcotti-MLS database, we follow these steps:
 
-* Complete the database configuration settings
 * Create an empty database
-* Create tables with the Marcotti-MLS schema
+* Create configuration and data loading scripts with `dbsetup` tool
+* Run the data loading script to populate the database
+
+You can create multiple configuration files in a working folder with the `dbsetup` tool.
+The data loading script is unchanged except for the import statement for different configurations,
+but you can define different names for each loader.  Successive executions of `dbsetup` will
+overwrite the `logging.json` settings.
 
 
-## Setting the Database Configuration
+## Database Setup Questionnaire
 
-To create a database configuration file, copy `local.skel` to a Python file and populate it.  
+When you run the `dbsetup` tool, you will be asked a number of questions.
 
-For server-based backends (e.g. MS-SQL, MySQL, PostgreSQL, etc), all of the class attributes must be filled:
+### Filesystem Questions
 
-```python
-from config import Config
+* **Log folder**: Folder where log files are to be located.  Folder must exist.  _Default_: working directory
+* **Loader file name**: Name of data loading script, without Python extensions.  _Default_: `loader`
+* **Config file name**: Name of database configuration module, without Python extension.  _Default_: `local`
+* **Config class name**: Name of database configuration class.  _Default_: `LocalConfig`
 
-class LocalConfig(Config):
+### Database Configuration Questions
 
-    DIALECT = 'postgresql'  # dialect name in SQLAlchemy
-    DBNAME = 'my-football-db'  # name of database on server
-    
-    DBUSER = 'dbuser'  # database user login
-    DBPASSWD = 'dbpass' # database user password
-    HOSTNAME = 'localhost' # database hostname
-    PORT = 5432  # database port (check your specific backend)
-    
-    # Define start and end years in database.
-    START_YEAR = 1994
-    END_YEAR = 2020   
-```
+* **Marcotti-MLS Database backend**: Name of database backend that stores the data models.  From the following options:
 
-If you're using SQLite, which is serverless, only the `DIALECT` and `DBNAME` attributes are filled:
+  (1) PostgreSQL
+  (2) MySQL
+  (3) SQL Server
+  (4) Oracle
+  (5) Firebird
+  (6) SQLite
 
-```python   
-class LocalConfig(Config):
-    DIALECT = 'sqlite'  # dialect name in SQLAlchemy
-    DBNAME = '/path/to/football.db'  # name of database file
-```
+If SQLite:
 
-The dialect names are set by SQLAlchemy:
+* **Database filename**: Path of database file, which must exist.
 
-Dialect Name | Database Backend
--------------|------------------
-firebird | Firebird
-mssql | Microsoft SQL Server
-mysql | MySQL
-oracle | Oracle
-postgresql | PostgreSQL
-sybase | Sybase DB (SAP ASE)
-sqlite | SQLite
+If server-based database (Postgres, MySQL, SQL Server, Oracle, etc):
 
-Start and end years are defined in the configuration with the `START_YEAR` and `END_YEAR` variables; these are used to 
-load a range of seasons in the database.
+* **Database name**: Name of database on server.  Make sure it exists before loader script is run!
+* **Database user**: Name of database user on server.
+* **Database hostname**: Name of database server hostname.  _Default_: `localhost` (your local machine)
+* **Database port**: Port number of database server.  _Default_: varies for each backend, a list is below:
 
-You can create multiple configuration settings by subclassing `Config` and populating the attributes.
+    | Backend    | Default Port |
+    |:-----------|:-------------|
+    | PostgreSQL | 5432         |
+    | MySQL      | 3306         |
+    | SQL Server | 1433         |
+    | Oracle     | 1521         |
+    | Firebird   | 3050         |
 
-## Create an Empty Database
+The password of the database user is **NOT** queried here for security reasons.  If you do need to
+supply it, open the settings module after setup and add it to the `DBPASSWD` field.
 
-In order to create the database tables, the database must exist first.  For example, a PostgreSQL database is created
-by the following command-line statement:
+### Season Questions
 
-    $ createdb my-football-db
-        
-The specific command will vary with the database backend, so consult your preferred database's documentation.
+* **Start season year**: Earliest year of season range.  _Default_: `1990`
+* **End season year**: Latest year of season range.  _Default_: `2020`
 
-Creating an empty SQLite database is as simple as creating an empty file -- the `touch` command in Unix, or a New File 
-selection in the file browser of your choice.
+### Source Data File Questions
 
-## Create Database Tables
+* **Directory containing CSV data files**: Path of folder that will contain CSV data files.  This path must exist.  _Default_: current working directory
 
-The Marcotti-MLS package comes with an `interface` module that makes a connection to the database, creates tables in 
-the database, and creates sessions that allows you to make insertions, queries, and other changes.
+The remaining questions ask for the relative paths of the CSV files that
+contain the relevant data. You can enter a path to a specific name (e.g.
+`relative/path/to/Clubs.csv`) or a wildcard path (e.g. `relative/path/to/Salaries*.csv`).
+If you prefer not to insert specific types of data, you can bypass them by
+pressing Enter.
 
-To create tables in the database, import the database configuration, the `BaseSchema` object from 
-the `models` module, and the `Marcotti` class from the `interface` module to create tables with the schema:
+* **Clubs**: Names of football clubs
+* **Competitions**: Names of domestic/international competitions
+* **CompetitionSeasons**: Competition format in season -- start/end dates, matchdays, etc
+* **Players**: Player demographic data
+* **Player Acquisitions**: Initial acquisition path for each player in MLS
+* **Salaries**: Base and guaranteed salary data
+* **Partial Tenure**: For players who participated in part of league season, dates of entry/exit
+* **Player Minutes**: Minutes played by players in league matches
+* **Field Player Statistics**: Full season statistics of field players
+* **Goalkeeper Statistics**: Full season statistics of goalkeepers
+* **League Points**: League points won by teams in competition and season
 
-```python
-from local import LocalConfig
-from marcotti.models import BaseSchema
-from marcotti.interface import Marcotti
-
-
-marcotti = Marcotti(LocalConfig())
-marcotti.create_db()
-```
-
-Most of the entities with pre-defined values, such as Acquisitions, Confederations, Naming Order, and Positions, are 
-defined as custom data types.  The **Countries** table can't be converted to enumerated types as easily, so it is 
-implemented as lookup tables and loaded in the `create_db()` method.  The **Seasons** table is loaded with a range of
- years to represent calendar- and split-year seasons.
-
-If the `interface` module is run from the command line, it will create the tables in the database and populate the 
-remaining validation tables:
-
-    $ python interface.py
-
-For reference, the validation data is found in the `data` folder.
-
-Data File            | Data Model
--------------------- | ----------
-countries.[csv,json] | Countries
-
-## Loading Data into Marcotti Database
-
-Marcotti ships with Extract, Transform, and Load (ETL) tools to preprocess and load match data into the Marcotti 
-databases. 
-
-You'll need to set the following ETL-related variables in the local configuration class:
-
-```python
-class LocalConfig(Config):
-    # Define CSV data files
-    CSV_DATA_DIR = '/path/to/data'
-    CSV_DATA = {
-        'Clubs': None,
-        'Competitions': 'Competitions.csv',
-        'CompetitionSeasons': 'CompetitionSeasons.csv',
-        'Players': ['players', 'Player_Master.csv'],
-        'Acquisitions': ['players', 'Player_Master.csv'],
-        'Salaries': ['salaries', 'Salaries.csv'],
-        'Partials': None,
-        'Minutes': None,
-        'FieldStats': None,
-        'GkStats': None,
-        'LeaguePoints': None
-    }
-```
-
-Data must be loaded into the table in order: first `Competitions` and `Clubs`, then `CompetitionSeasons`, followed by  
-`Players`, and finally the financial and player/team performance tables.  
-
-To run the loader, execute the following command line:
-
-    $ python loader.py
 
 More information can be found in the [ETL section][etl].
 
